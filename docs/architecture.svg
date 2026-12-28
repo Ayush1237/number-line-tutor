@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" font-family="Lexend, 'Segoe UI', sans-serif">
+  <title>Number Line architecture</title>
+  <rect width="1200" height="700" fill="#f3f5f1"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#18263a"/>
+    </marker>
+  </defs>
+
+  <!-- family phone -->
+  <g>
+    <rect x="40" y="200" width="170" height="130" rx="14" fill="#fff" stroke="#cdd5ce" stroke-width="2"/>
+    <text x="125" y="242" text-anchor="middle" font-size="20" font-weight="500" fill="#18263a">Family phone</text>
+    <text x="125" y="270" text-anchor="middle" font-size="14" fill="#4d5a6b">any phone, on speaker</text>
+    <text x="125" y="292" text-anchor="middle" font-size="14" fill="#4d5a6b">voice or keypad</text>
+  </g>
+
+  <!-- twilio -->
+  <g>
+    <rect x="270" y="130" width="240" height="270" rx="14" fill="#fff" stroke="#cdd5ce" stroke-width="2"/>
+    <text x="390" y="170" text-anchor="middle" font-size="20" font-weight="500" fill="#18263a">Twilio Voice</text>
+    <rect x="285" y="190" width="210" height="64" rx="8" fill="#fdf3e1" stroke="#e39b1b" stroke-width="1.5"/>
+    <text x="390" y="216" text-anchor="middle" font-size="16" font-weight="500" fill="#18263a">ConversationRelay</text>
+    <text x="390" y="238" text-anchor="middle" font-size="13" fill="#4d5a6b">speech to text, text to speech</text>
+    <text x="390" y="300" text-anchor="middle" font-size="13" fill="#4d5a6b">calls.create + answering-</text>
+    <text x="390" y="318" text-anchor="middle" font-size="13" fill="#4d5a6b">machine detection</text>
+    <text x="390" y="356" text-anchor="middle" font-size="13" fill="#4d5a6b">&lt;Connect action&gt; handoff</text>
+  </g>
+
+  <!-- server -->
+  <g>
+    <rect x="620" y="60" width="540" height="580" rx="16" fill="#fff" stroke="#18263a" stroke-width="2"/>
+    <text x="890" y="98" text-anchor="middle" font-size="21" font-weight="500" fill="#18263a">Number Line server (one Node process)</text>
+    <text x="890" y="122" text-anchor="middle" font-size="13" fill="#4d5a6b">X-Twilio-Signature checked on every webhook and on the WebSocket handshake</text>
+
+    <rect x="645" y="142" width="490" height="50" rx="8" fill="#f3f5f1"/>
+    <text x="665" y="173" font-size="14" fill="#18263a"><tspan font-weight="500">Webhooks</tspan>  incoming, outbound, after, status</text>
+
+    <rect x="645" y="205" width="490" height="50" rx="8" fill="#f3f5f1"/>
+    <text x="665" y="236" font-size="14" fill="#18263a"><tspan font-weight="500">/relay WebSocket</tspan>  one lesson per call (session.mjs)</text>
+
+    <rect x="645" y="270" width="235" height="200" rx="8" fill="#fdf3e1" stroke="#e39b1b" stroke-width="1.5"/>
+    <text x="762" y="298" text-anchor="middle" font-size="16" font-weight="500" fill="#18263a">Engine (decides)</text>
+    <text x="662" y="326" font-size="13" fill="#18263a">levels: placement, mastery</text>
+    <text x="662" y="350" font-size="13" fill="#18263a">story problems (seeded)</text>
+    <text x="662" y="374" font-size="13" fill="#18263a">answers: speech + keypad,</text>
+    <text x="662" y="392" font-size="13" fill="#18263a">sound-alike, split numbers</text>
+    <text x="662" y="416" font-size="13" fill="#18263a">misconception diagnosis</text>
+    <text x="662" y="446" font-size="12" fill="#4d5a6b">deterministic, unit tested</text>
+
+    <rect x="900" y="270" width="235" height="200" rx="8" fill="#f3f5f1"/>
+    <text x="1017" y="298" text-anchor="middle" font-size="16" font-weight="500" fill="#18263a">Tutor (phrases)</text>
+    <text x="917" y="326" font-size="13" fill="#18263a">templates for every turn</text>
+    <text x="917" y="350" font-size="13" fill="#18263a">optional language model:</text>
+    <text x="917" y="368" font-size="13" fill="#18263a">streamed hints, explanation</text>
+    <text x="917" y="386" font-size="13" fill="#18263a">check, intent</text>
+    <text x="917" y="416" font-size="13" fill="#18263a">guard: never says the answer</text>
+    <text x="917" y="446" font-size="12" fill="#4d5a6b">1.5 s timeout, then template</text>
+
+    <rect x="645" y="490" width="235" height="56" rx="8" fill="#f3f5f1"/>
+    <text x="762" y="524" text-anchor="middle" font-size="14" fill="#18263a">Store: learners, sessions</text>
+    <rect x="900" y="490" width="235" height="56" rx="8" fill="#f3f5f1"/>
+    <text x="1017" y="516" text-anchor="middle" font-size="14" fill="#18263a">Spend guard: access code,</text>
+    <text x="1017" y="534" text-anchor="middle" font-size="14" fill="#18263a">prefixes, daily cap, cooldown</text>
+
+    <text x="890" y="584" text-anchor="middle" font-size="14" fill="#18263a"><tspan font-weight="500">Pages</tspan>  try-it (we call you)  and  teacher dashboard (live events)</text>
+    <text x="890" y="612" text-anchor="middle" font-size="13" fill="#4d5a6b">tools/sim.mjs: a keyless fake ConversationRelay client with four child personas</text>
+  </g>
+
+  <!-- arrows -->
+  <line x1="212" y1="265" x2="266" y2="265" stroke="#18263a" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="239" y="253" text-anchor="middle" font-size="12" fill="#4d5a6b">call</text>
+  <line x1="512" y1="230" x2="640" y2="230" stroke="#18263a" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="574" y="220" text-anchor="middle" font-size="12" fill="#4d5a6b">wss JSON</text>
+  <line x1="512" y1="167" x2="640" y2="167" stroke="#18263a" stroke-width="2" marker-end="url(#a)"/>
+  <text x="574" y="157" text-anchor="middle" font-size="12" fill="#4d5a6b">webhooks</text>
+  <line x1="640" y1="330" x2="514" y2="330" stroke="#18263a" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text x="574" y="320" text-anchor="middle" font-size="12" fill="#4d5a6b">REST call</text>
+
+  <!-- number line motif -->
+  <line x1="40" y1="560" x2="560" y2="560" stroke="#e39b1b" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#18263a" font-size="13" text-anchor="middle">
+    <line x1="60" y1="556" x2="60" y2="574" stroke="#e39b1b" stroke-width="3"/><text x="60" y="594">0 Beginner</text>
+    <line x1="180" y1="556" x2="180" y2="574" stroke="#e39b1b" stroke-width="3"/><text x="180" y="594">1 Adding</text>
+    <line x1="300" y1="556" x2="300" y2="574" stroke="#e39b1b" stroke-width="3"/><text x="300" y="594">2 Taking away</text>
+    <line x1="420" y1="556" x2="420" y2="574" stroke="#e39b1b" stroke-width="3"/><text x="420" y="594">3 Groups of</text>
+    <line x1="540" y1="556" x2="540" y2="574" stroke="#e39b1b" stroke-width="3"/><text x="540" y="594">4 Sharing</text>
+  </g>
+  <text x="40" y="530" font-size="14" fill="#4d5a6b">Levels follow the phone-adapted ASER ladder</text>
+</svg>

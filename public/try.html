@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number Line: a maths tutor that calls home</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect y=%277%27 width=%2716%27 height=%272%27 fill=%27%23e39b1b%27/%3E%3Ccircle cx=%2710%27 cy=%278%27 r=%274%27 fill=%27%2318263a%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+<main class="wrap">
+  <h1>Number Line</h1>
+  <div class="ruler" aria-hidden="true"></div>
+
+  <div class="try">
+    <section>
+      <p class="lede">A maths tutor that calls home. Short, level-based lessons for primary-school children, on any phone, with a parent on speaker.</p>
+      <p class="muted">It places the child on a simple ladder (adding, taking away, groups of, sharing), asks story problems about things at home, and turns each wrong answer into a hint aimed at that exact slip. Answers can be spoken or typed on the keypad.</p>
+
+      <h2 style="margin-top:28px">On the call</h2>
+      <ol class="steps">
+        <li>Press 1 or say "ready" when you hear the welcome.</li>
+        <li>You are Asha, a grade 3 student. Say the answer, or type it and press the hash key.</li>
+        <li>Give a wrong answer once to hear a hint aimed at that mistake.</li>
+        <li>Answer before the question ends: if the numbers were not all said yet, the tutor asks you to wait.</li>
+        <li>Press star to repeat, zero for a hint, or hash on its own to pause.</li>
+      </ol>
+
+      <div class="call-sample" aria-label="A sample of the call">
+        <p><span class="who">Tutor</span>You have 52 stones. You give 17 of them to a friend. How many stones do you have left?</p>
+        <p><span class="who">Child</span>Forty-five.</p>
+        <p><span class="who">Tutor</span>Not quite. Look at the ones first. You can't take 7 from 2, so open one bundle of ten. Now you have 12 loose ones. Try again.</p>
+      </div>
+    </section>
+
+    <section>
+      <form id="try-form" novalidate>
+        <h2 style="margin-bottom:18px">We call you</h2>
+        <div class="field">
+          <label for="phone">Your phone number</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+15551234567" required>
+          <p class="small muted" style="margin-top:6px">International form, with the country code.</p>
+        </div>
+        <div class="field">
+          <label for="code">Access code</label>
+          <input id="code" name="code" type="text" autocomplete="off" required>
+          <p class="small muted" style="margin-top:6px">From the testing instructions on the Devpost page.</p>
+        </div>
+        <button type="submit" id="call-btn">Call me</button>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <div class="dial" id="dial" hidden>
+          <p class="muted small" style="margin:0">Or dial the demo line yourself</p>
+          <p class="num" id="dial-num"></p>
+        </div>
+      </form>
+      <p class="small muted" style="margin-top:14px">No recording is kept. The demo learner is reset for every call.</p>
+    </section>
+  </div>
+</main>
+<script src="/assets/try.js"></script>
+</body>
+</html>

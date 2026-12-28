@@ -1,0 +1,39 @@
+# Render Blueprint: one web service. WebSockets work on Render web services.
+# Set the secret values in the Render dashboard after the first deploy.
+services:
+  - type: web
+    name: number-line
+    runtime: node
+    plan: free  # sleeps after 15 idle minutes: keep it awake with a pinger on /health (see README), or use "starter"
+    buildCommand: npm ci --omit=dev
+    startCommand: node server/index.mjs
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_PHONE_NUMBER
+        sync: false
+      - key: LLM_BASE_URL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        sync: false
+      - key: TRY_ACCESS_CODE
+        sync: false
+      - key: DASHBOARD_USER
+        sync: false
+      - key: DASHBOARD_PASSWORD
+        sync: false
+      - key: MAX_CALL_MINUTES
+        value: "12"
+      - key: DAILY_OUTBOUND_CAP
+        value: "40"
+      - key: ALLOWED_DIAL_PREFIXES
+        value: "+1,+91"

@@ -1,0 +1,19 @@
+{
+  "name": "number-line-tutor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "A maths tutor that calls home: short, level-based phone lessons for primary-school children on Twilio ConversationRelay.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "start": "node server/index.mjs",
+    "sim": "node tools/sim.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.23.4"
+  }
+}
